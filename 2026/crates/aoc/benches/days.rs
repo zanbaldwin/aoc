@@ -1,0 +1,44 @@
+use common::Solution;
+use divan::Bencher;
+
+fn main() {
+    divan::main();
+}
+
+fn read_input(day: &str) -> String {
+    let path = format!(
+        concat!(env!("CARGO_MANIFEST_DIR"), "/../../inputs/{}.txt"),
+        day
+    );
+    std::fs::read_to_string(&path)
+        .unwrap_or_else(|e| panic!("Could not read input file `{path}`: {e}"))
+}
+
+macro_rules! bench_day {
+    ($day:ident::$solution:ident $(, $part:ident)*) => {
+        mod $day {
+            use super::*;
+            use std::sync::OnceLock;
+
+            fn input() -> &'static str {
+                static INPUT: OnceLock<String> = OnceLock::new();
+                INPUT.get_or_init(|| read_input(stringify!($day)))
+            }
+
+            #[divan::bench]
+            fn parse() -> ::$day::$solution {
+                ::$day::$solution::parse(divan::black_box(input()))
+            }
+
+            $(
+                #[divan::bench]
+                fn $part(bencher: Bencher) {
+                    let solution = ::$day::$solution::parse(input());
+                    bencher.bench_local(|| solution.$part());
+                }
+            )*
+        }
+    };
+}
+
+bench_day!(day01::Day01, part1, part2);

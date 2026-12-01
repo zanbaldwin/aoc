@@ -1,0 +1,21 @@
+[package]
+name = "aoc"
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+clap = { workspace = true }
+common = { workspace = true }
+day01 = { path = "../day01" }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[dev-dependencies]
+divan = { workspace = true }
+
+[[bench]]
+name = "days"
+harness = false
