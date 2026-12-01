@@ -6,12 +6,8 @@ fn main() {
 }
 
 fn read_input(day: &str) -> String {
-    let path = format!(
-        concat!(env!("CARGO_MANIFEST_DIR"), "/../../inputs/{}.txt"),
-        day
-    );
-    std::fs::read_to_string(&path)
-        .unwrap_or_else(|e| panic!("Could not read input file `{path}`: {e}"))
+    let path = format!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../inputs/{}.txt"), day);
+    std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("Could not read input file `{path}`: {e}"))
 }
 
 macro_rules! bench_day {
@@ -27,13 +23,13 @@ macro_rules! bench_day {
 
             #[divan::bench]
             fn parse() -> ::$day::$solution {
-                ::$day::$solution::parse(divan::black_box(input()))
+                ::$day::$solution::parse(divan::black_box(input())).expect("Valid input")
             }
 
             $(
                 #[divan::bench]
                 fn $part(bencher: Bencher) {
-                    let solution = ::$day::$solution::parse(input());
+                    let solution = ::$day::$solution::parse(input()).expect("Valid input");
                     bencher.bench_local(|| solution.$part());
                 }
             )*

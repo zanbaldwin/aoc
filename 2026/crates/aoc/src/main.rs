@@ -24,7 +24,9 @@ fn default_input(day: u8) -> PathBuf {
 }
 
 fn run<S: Solution>(part: u8, input: &str) -> Result<String, ExitCode> {
-    let solution = S::parse(input);
+    let Ok(solution) = S::parse(input) else {
+        return Err(ExitCode::FAILURE);
+    };
     info!("Input parsed");
     match part {
         1 => Ok(solution.part1()),
