@@ -54,13 +54,14 @@ fn main() -> ExitCode {
 
     let answer = match args.day {
         1 => run::<day01::Day01>(args.part, &input),
+        2 => run::<day02::Day02>(args.part, &input),
         day => {
             eprintln!("Day {day} is not solved yet.");
             return ExitCode::FAILURE;
         },
     };
     match answer {
-        Err(code) => return code,
+        Err(code) => code,
         Ok(answer) => {
             println!("{answer}");
             ExitCode::SUCCESS

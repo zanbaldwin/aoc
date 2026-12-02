@@ -1,0 +1,20 @@
+[package]
+name = "day02"
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+version.workspace = true
+
+[features]
+default = ["unstable"]
+unstable = []
+
+[dependencies]
+common = { workspace = true }
+indexmap = { workspace = true }
+rustc-hash = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+rstest = { workspace = true }

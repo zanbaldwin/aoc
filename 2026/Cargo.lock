@@ -68,6 +68,7 @@ dependencies = [
  "clap",
  "common",
  "day01",
+ "day02",
  "divan",
  "tracing",
  "tracing-subscriber",
@@ -147,6 +148,17 @@ name = "day01"
 version = "0.1.0"
 dependencies = [
  "common",
+ "rstest",
+ "rustc-hash",
+ "tracing",
+]
+
+[[package]]
+name = "day02"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "indexmap",
  "rstest",
  "rustc-hash",
  "tracing",
