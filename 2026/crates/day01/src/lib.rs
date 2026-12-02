@@ -1,3 +1,5 @@
+//! # Day 01
+//!
 //! "So, you know how we've been having such bad weather?" The Elf's hat is almost blown off her head as she leads you
 //! further into the outskirts of the North Pole complex. "The planes haven't been able to fly for a while, which means
 //! we're getting quite low on supplies. If we don't get new parts soon, we won't have time to make all the presents for
@@ -32,65 +34,52 @@
 //! searching through the hundreds of crates, but one of the Elves seems to recall that they used to have a lot of
 //! apparatuses and gizmos and contraptions.
 //!
-//! Maybe there's a faster way to find what they're looking for: identify the three most common IDs in the list. For
-//! example:
-//!
-//! ```text
-//! 57
-//! 57
-//! 55
-//! 57
-//! 76
-//! 78
-//! 57
-//! 45
-//! 43
-//! 78
-//! 43
-//! 76
-//! 43
-//! 78
-//! 57
-//! 45
-//! 57
-//! 76
-//! 43
-//! 43
-//! 76
-//! ```
-//!
-//! In this list, the three most common IDs are `76`, `57`, and `43`. Surely, these are the IDs for the gizmos, contraptions,
-//! and apparatuses! (Multiplying these IDs together gives `186276`.)
-//!
+//! ## Part One
+//! Maybe there's a faster way to find what they're looking for: identify the three most common IDs in the list.
 //! Analyze your list of IDs. What do you get if you multiply together the three IDs which appear most often?
+//!
+//! ## Part Two
+//! That worked perfectly! The Elves quickly locate all the contraptions, apparatuses, and gizmos they need.
+//!
+//! While they're loaded onto the train, you go to help the Elves looking for the remaining three types of things they
+//! need: thingamabobs, thingamajigs, and screws. One of the Elves vaguely recalls her grandfather complaining about how
+//! he had to walk all the way across the shed every time he needed a thingamajig, thingamabob, or a screw, since there
+//! were always so few containers of each.
+//!
+//! Analyze your list of IDs again. What do you get if you multiply together the three IDs which appear least often?
+use std::num::ParseIntError;
+
 use common::Solution;
-use std::collections::BTreeMap;
+use rustc_hash::FxHashMap;
 
 pub struct Day01 {
-    freq: BTreeMap<u16, u16>,
+    freq: FxHashMap<u16, u16>,
 }
 
 impl Solution for Day01 {
-    fn parse(input: &str) -> Self {
-        let mut freq = BTreeMap::<u16, u16>::new();
+    type Error = ParseIntError;
+
+    fn parse(input: &str) -> Result<Self, Self::Error> {
+        let mut freq = FxHashMap::<u16, u16>::default();
         let mut count = 0;
-        input.lines().map(|line| line.parse::<u16>().unwrap()).for_each(|id| {
+        for line in input.trim().lines() {
+            let id = line.parse::<u16>()?;
             *freq.entry(id).or_default() += 1;
             count += 1;
-        });
-        tracing::info!(unique = input.len(), total = count, "Component IDs found");
-        Self { freq }
+        }
+        tracing::info!(unique = freq.len(), total = count, "Component IDs found");
+        Ok(Self { freq })
     }
 
     fn part1(&self) -> String {
         let mut ordered: Vec<_> = self.freq.iter().collect();
-        ordered.sort_by(|a, b| b.1.cmp(&a.1));
+        ordered.sort_by(|a, b| b.1.cmp(a.1));
         ordered.into_iter().take(3).map(|(id, _count)| u64::from(*id)).product::<u64>().to_string()
     }
 
     fn part2(&self) -> String {
         let mut ordered: Vec<_> = self.freq.iter().collect();
-        ordered.sort_by(|a, b| a.1.cmp(&b.1));
+        ordered.sort_by(|a, b| a.1.cmp(b.1));
         ordered.into_iter().take(3).map(|(id, _count)| u64::from(*id)).product::<u64>().to_string()
     }
 }
@@ -100,7 +89,7 @@ mod tests {
     use super::*;
     use rstest::rstest;
 
-    const INPUT: &'static str = "57
+    const INPUT: &str = "57
 57
 55
 57
@@ -122,13 +111,17 @@ mod tests {
 43
 76";
 
+    /// In this list, the three most common IDs are `76`, `57`, and `43`. Surely, these are the IDs for the gizmos,
+    /// contraptions, and apparatuses! (Multiplying these IDs together gives `186276`.)
     #[rstest]
     fn test_part1() {
-        assert_eq!("186276", Day01::parse(INPUT).part1().as_str());
+        assert_eq!("186276", Day01::parse(INPUT).expect("Valid test input").part1().as_str());
     }
 
+    /// This time, you'll need to identify the three least common IDs in the list. In the example list above, the three
+    /// least common IDs are `45`, `78`, and `55`; these multiply together to produce `193050`.
     #[rstest]
     fn test_part2() {
-        assert_eq!("193050", Day01::parse(INPUT).part2().as_str());
+        assert_eq!("193050", Day01::parse(INPUT).expect("Valid test input").part2().as_str());
     }
 }

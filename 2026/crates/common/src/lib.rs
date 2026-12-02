@@ -1,5 +1,7 @@
-pub trait Solution {
-    fn parse(input: &str) -> Self;
+pub trait Solution: Sized {
+    type Error: std::error::Error;
+
+    fn parse(input: &str) -> Result<Self, Self::Error>;
 
     fn part1(&self) -> String {
         unimplemented!("Part 1 not solved yet.");
