@@ -1,7 +1,6 @@
+use crate::Input;
 use std::collections::btree_map::{IntoIter, Iter, IterMut};
 use std::{collections::BTreeMap, fmt::Display};
-
-use crate::Input;
 
 /// One-based positioning
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]

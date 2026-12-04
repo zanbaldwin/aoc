@@ -1,5 +1,5 @@
 use clap::Parser;
-use common::Solution;
+use common::{FileInput, Input, Solution};
 use std::path::PathBuf;
 use std::process::ExitCode;
 use tracing::info;
@@ -23,7 +23,7 @@ fn default_input(day: u8) -> PathBuf {
     PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../../inputs")).join(format!("day{day:02}.txt"))
 }
 
-fn run<S: Solution>(part: u8, input: &str) -> Result<String, ExitCode> {
+fn run<S: Solution>(part: u8, input: FileInput) -> Result<String, ExitCode> {
     let Ok(solution) = S::parse(input) else {
         return Err(ExitCode::FAILURE);
     };
@@ -43,18 +43,19 @@ fn main() -> ExitCode {
 
     let args = Args::parse();
     let path = args.input.unwrap_or_else(|| default_input(args.day));
-    let input = match std::fs::read_to_string(&path) {
+    let input = match FileInput::open(&path) {
         Ok(input) => input,
         Err(e) => {
             eprintln!("Could not read input file `{}`: {e}", path.display());
             return ExitCode::FAILURE;
         },
     };
-    info!(path = %path.display(), day = args.day, part = args.part, size = input.len(), "Read input");
+    info!(path = %input.path().display(), day = args.day, part = args.part, size = input.as_str().len(), "Read input");
 
     let answer = match args.day {
-        1 => run::<day01::Day01>(args.part, &input),
-        2 => run::<day02::Day02>(args.part, &input),
+        1 => run::<day01::Day01>(args.part, input),
+        2 => run::<day02::Day02>(args.part, input),
+        3 => run::<day03::Day03>(args.part, input),
         day => {
             eprintln!("Day {day} is not solved yet.");
             return ExitCode::FAILURE;

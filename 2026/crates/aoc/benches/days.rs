@@ -1,4 +1,4 @@
-use common::Solution;
+use common::{RawInput, Solution};
 use divan::Bencher;
 
 fn main() {
@@ -23,13 +23,13 @@ macro_rules! bench_day {
 
             #[divan::bench]
             fn parse() -> ::$day::$solution {
-                ::$day::$solution::parse(divan::black_box(input())).expect("Valid input")
+                ::$day::$solution::parse(RawInput::new(divan::black_box(input()))).expect("Valid input")
             }
 
             $(
                 #[divan::bench]
                 fn $part(bencher: Bencher) {
-                    let solution = ::$day::$solution::parse(input()).expect("Valid input");
+                    let solution = ::$day::$solution::parse(RawInput::new(input())).expect("Valid input");
                     bencher.bench_local(|| solution.$part());
                 }
             )*
@@ -39,3 +39,4 @@ macro_rules! bench_day {
 
 bench_day!(day01::Day01, part1, part2);
 bench_day!(day02::Day02, part1, part2);
+bench_day!(day03::Day03, part1);

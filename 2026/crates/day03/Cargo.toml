@@ -1,0 +1,19 @@
+[package]
+name = "day03"
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+version.workspace = true
+
+[features]
+default = ["unstable"]
+unstable = []
+
+[dependencies]
+common = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+rstest = { workspace = true }

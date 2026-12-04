@@ -15,6 +15,7 @@ clap = { workspace = true }
 common = { workspace = true }
 day01 = { path = "../day01" }
 day02 = { path = "../day02" }
+day03 = { path = "../day03" }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
 
