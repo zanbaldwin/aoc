@@ -40,7 +40,7 @@
 //!
 //! So, your job is to rearrange the colors in the robot's program so that each color causes the robot to move as far as
 //! possible.
-use common::Solution;
+use common::{Input, Solution};
 use indexmap::IndexSet;
 use rustc_hash::{FxBuildHasher, FxHashMap};
 use std::char::ParseCharError;
@@ -197,8 +197,8 @@ impl Day02 {
 impl Solution for Day02 {
     type Error = ParseCharError;
 
-    fn parse(input: &str) -> Result<Self, Self::Error> {
-        let sequence = input.trim().chars().map(Colour::from_char).collect::<Result<Vec<_>, _>>()?;
+    fn parse(input: impl Input) -> Result<Self, Self::Error> {
+        let sequence = input.as_str().trim().chars().map(Colour::from_char).collect::<Result<Vec<_>, _>>()?;
         tracing::info!(length = sequence.len(), "Sequence parsed");
         let machine = StateMachine::build([
             Colour::Red,
@@ -226,6 +226,7 @@ impl Solution for Day02 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use common::RawInput;
     use rstest::rstest;
 
     /// For example, using `^` to mark the robot's current position, suppose the robot had a program of `obbvb`:
@@ -257,7 +258,10 @@ mod tests {
     #[case("vbgyor", 30)]
     #[case("vvvvvv", 35)]
     fn test_part1(#[case] input: &str, #[case] distance: u16) {
-        assert_eq!(distance.to_string().as_str(), Day02::parse(input).expect("Valid test input").part1().as_str());
+        assert_eq!(
+            distance.to_string().as_str(),
+            Day02::parse(RawInput::new(input)).expect("Valid test input").part1().as_str()
+        );
     }
 
     /// For example, suppose the robot had an initial program of rybryb:
@@ -280,14 +284,17 @@ mod tests {
     #[case("groovyyoyo", 55)]
     #[case("roygbvroygbvroygbv", 103)]
     fn test_part2(#[case] input: &str, #[case] distance: u16) {
-        assert_eq!(distance.to_string().as_str(), Day02::parse(input).expect("Valid test input").part2().as_str());
+        assert_eq!(
+            distance.to_string().as_str(),
+            Day02::parse(RawInput::new(input)).expect("Valid test input").part2().as_str()
+        );
     }
 
     #[rstest]
     #[case("rybryb", "rrbbyy")]
     #[case("vrvbvg", "rvvvbg")]
     fn test_optimization(#[case] original: &str, #[case] expected: &str) {
-        let solution = Day02::parse(original).unwrap();
+        let solution = Day02::parse(RawInput::new(original)).unwrap();
         let optimized = solution.optimize(Colour::Red, &solution.sequence);
         let optimized: String = optimized.iter().map(|i| i.to_char()).collect();
         assert_eq!(optimized, expected);

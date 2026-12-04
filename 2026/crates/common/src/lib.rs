@@ -1,13 +1,7 @@
-pub trait Solution: Sized {
-    type Error: std::error::Error;
+mod grid;
+mod input;
+mod solution;
 
-    fn parse(input: &str) -> Result<Self, Self::Error>;
-
-    fn part1(&self) -> String {
-        unimplemented!("Part 1 not solved yet.");
-    }
-
-    fn part2(&self) -> String {
-        unimplemented!("Part 2 not solved yet.")
-    }
-}
+pub use grid::{Grid, Position};
+pub use input::{FileInput, Input, RawInput};
+pub use solution::Solution;

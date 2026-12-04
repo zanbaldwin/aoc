@@ -49,7 +49,7 @@
 //! Analyze your list of IDs again. What do you get if you multiply together the three IDs which appear least often?
 use std::num::ParseIntError;
 
-use common::Solution;
+use common::{Input, Solution};
 use rustc_hash::FxHashMap;
 
 pub struct Day01 {
@@ -59,10 +59,10 @@ pub struct Day01 {
 impl Solution for Day01 {
     type Error = ParseIntError;
 
-    fn parse(input: &str) -> Result<Self, Self::Error> {
+    fn parse(input: impl Input) -> Result<Self, Self::Error> {
         let mut freq = FxHashMap::<u16, u16>::default();
         let mut count = 0;
-        for line in input.trim().lines() {
+        for line in input.as_str().trim().lines() {
             let id = line.parse::<u16>()?;
             *freq.entry(id).or_default() += 1;
             count += 1;
@@ -87,6 +87,7 @@ impl Solution for Day01 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use common::RawInput;
     use rstest::rstest;
 
     const INPUT: &str = "57
@@ -115,13 +116,13 @@ mod tests {
     /// contraptions, and apparatuses! (Multiplying these IDs together gives `186276`.)
     #[rstest]
     fn test_part1() {
-        assert_eq!("186276", Day01::parse(INPUT).expect("Valid test input").part1().as_str());
+        assert_eq!("186276", Day01::parse(RawInput::new(INPUT)).expect("Valid test input").part1().as_str());
     }
 
     /// This time, you'll need to identify the three least common IDs in the list. In the example list above, the three
     /// least common IDs are `45`, `78`, and `55`; these multiply together to produce `193050`.
     #[rstest]
     fn test_part2() {
-        assert_eq!("193050", Day01::parse(INPUT).expect("Valid test input").part2().as_str());
+        assert_eq!("193050", Day01::parse(RawInput::new(INPUT)).expect("Valid test input").part2().as_str());
     }
 }
