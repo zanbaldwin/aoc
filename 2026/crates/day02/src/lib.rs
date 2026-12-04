@@ -1,4 +1,4 @@
-//! # Day 02
+//! # Day 02 (Fulminating Farmland)
 //!
 //! You ride the train to its first stop: a large farm surrounded by fields. The Elves explain that you're not actually
 //! here for anything the farm grows; apparently, this farm also collects thunder from passing storms. This explains the

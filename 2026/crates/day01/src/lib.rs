@@ -1,4 +1,4 @@
-//! # Day 01
+//! # Day 01 (Dusty Shed)
 //!
 //! "So, you know how we've been having such bad weather?" The Elf's hat is almost blown off her head as she leads you
 //! further into the outskirts of the North Pole complex. "The planes haven't been able to fly for a while, which means
