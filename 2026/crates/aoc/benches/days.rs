@@ -40,3 +40,4 @@ macro_rules! bench_day {
 bench_day!(day01::Day01, part1, part2);
 bench_day!(day02::Day02, part1, part2);
 bench_day!(day03::Day03, part1);
+bench_day!(day05::Day05, part1, part2);

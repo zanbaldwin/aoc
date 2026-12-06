@@ -14,6 +14,7 @@ clap = { version = "^4.6", features = ["derive"] }
 common = { path = "crates/common" }
 divan = "0.1.21"
 indexmap = "^2.14"
+nom = "^8.0"
 rstest = "^0.29.1"
 rustc-hash = "^2.1.3"
 thiserror = "^2.0"
