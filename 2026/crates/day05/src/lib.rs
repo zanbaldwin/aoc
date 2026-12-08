@@ -79,14 +79,8 @@ fn fat_elven_finger(display: u32, button: &Button) -> u32 {
         Button::Digit(n) => (display * 10) + (*n as u32),
         Button::Multiply(n) => (*n as u32) * display,
         Button::Divide(n) => display / (*n as u32),
-        Button::Replace(a, b) => {
-            let replaced = display.to_string().replace(&a.to_string(), &b.to_string());
-            u32::from_str_radix(&replaced, 10).expect("string conversion does not contain non-digit characters")
-        },
-        Button::Octal => {
-            u32::from_str_radix(&format!("{:o}", display), 10).expect("octal numbers always contain digit characters")
-        },
-        // Integer type will automatically throw away the decimal
+        Button::Replace(a, b) => display.to_string().replace(&a.to_string(), &b.to_string()).parse().unwrap(),
+        Button::Octal => format!("{:o}", display).parse().unwrap(),
         Button::Backspace => display / 10,
     }
 }
@@ -150,7 +144,7 @@ impl Solution for Day05 {
         }
 
         let mut possibilities: FxHashSet<u32> = FxHashSet::default();
-        recursion(&mut possibilities, 0, &self.buttons.as_slice());
+        recursion(&mut possibilities, 0, self.buttons.as_slice());
         possibilities.iter().sum::<u32>().to_string()
     }
 }

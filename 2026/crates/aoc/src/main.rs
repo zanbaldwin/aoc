@@ -57,6 +57,7 @@ fn main() -> ExitCode {
         2 => run::<day02::Day02>(args.part, input),
         3 => run::<day03::Day03>(args.part, input),
         5 => run::<day05::Day05>(args.part, input),
+        7 => run::<day07::Day07>(args.part, input),
         day => {
             eprintln!("Day {day} is not solved yet.");
             return ExitCode::FAILURE;

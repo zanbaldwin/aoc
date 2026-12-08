@@ -1,5 +1,6 @@
 mod grid;
 mod input;
+pub mod parser;
 mod solution;
 
 pub use grid::{Grid, Position};

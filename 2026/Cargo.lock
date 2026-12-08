@@ -71,6 +71,7 @@ dependencies = [
  "day02",
  "day03",
  "day05",
+ "day07",
  "divan",
  "tracing",
  "tracing-subscriber",
@@ -138,6 +139,9 @@ checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
 [[package]]
 name = "common"
 version = "0.1.0"
+dependencies = [
+ "nom",
+]
 
 [[package]]
 name = "condtype"
@@ -173,11 +177,22 @@ dependencies = [
  "common",
  "rstest",
  "thiserror",
- "tracing",
 ]
 
 [[package]]
 name = "day05"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "nom",
+ "rstest",
+ "rustc-hash",
+ "thiserror",
+ "tracing",
+]
+
+[[package]]
+name = "day07"
 version = "0.1.0"
 dependencies = [
  "common",
